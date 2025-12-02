@@ -1,0 +1,45 @@
+---
+title: "Module 3 Project"
+author: "Pebblez"
+date: "2025-12-02"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Developing Data Products
+## Peer-graded Assignment: R Markdown and Leaflet
+
+### Background
+In this assignment for Data Science Specialization: Module 9 Developing Data Products, we will
+
+    - Create a web page using R Markdown that features a map created with Leaflet.
+    - Host your webpage on either GitHub Pages, RPubs, or NeoCities.
+
+The webpage and map were created today
+```{r, echo=FALSE, comment=""}
+Sys.Date()
+```
+using data on shark bites in Florida during 2025 from [Tracking Sharks](https://www.trackingsharks.com/2025-shark-attack-map/).
+
+### Map Data
+First we create our dataframe and label vector.
+```{r}
+attacksLatLong <- data.frame(
+  lat = c(30.31004817, 26.77109492, 26.69803826, 25.28203191, 25.15267029, 25.98020218, 26.18965549, 26.18965549, 29.05439244, 29.04747261),
+  lng = c(-87.30095146, -82.27340365, -82.27383646, -80.89828868, -80.27960862, -80.11440566, -80.09367845, -80.09367845, -80.89906041, -80.89858783))
+
+attackdates<- c("9/2/2025", "6/11/2025", "8/16/2025", "4/12/2025", "9/1/2025", "7/22/2025", "5/27/2025", "07/19/25", "7/18/2025", "7/6/2025")
+```
+
+### Create Map
+Now we create the map using leaflet and our data on shark attacks.
+```{r, echo=FALSE, warning=FALSE}
+library(leaflet)
+attacksLatLong %>% 
+  leaflet() %>%
+  addTiles() %>%
+  addMarkers(popup = attackdates)
+```
